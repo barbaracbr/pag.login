@@ -1,167 +1,131 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Inter', sans-serif;
-}
-
+/* Fundo animado com estrelas */
 body {
-  height: 100vh;
-  background: radial-gradient(circle at center, #4e2f8f, #1a2251);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  position: relative;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #2e1065, #1e3a8a);
   overflow: hidden;
+  color: #fff;
 }
 
-.stars::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: url('https://svgshare.com/i/13yY.svg') repeat;
-  opacity: 0.2;
-  pointer-events: none;
-  z-index: 0;
+.stars {
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: transparent url("https://raw.githubusercontent.com/VincentGarreau/particles.js/master/demo/media/star.png") repeat;
+  animation: moveStars 100s linear infinite;
+  opacity: 0.3;
 }
 
+@keyframes moveStars {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 1000px; }
+}
+
+/* Container do formulário */
 .login-container {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
   border-radius: 20px;
   padding: 40px;
-  width: 360px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.2);
-  position: relative;
-  z-index: 1;
-}
-
-.login-header {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  max-width: 360px;
+  width: 90%;
   text-align: center;
-  margin-bottom: 20px;
+  animation: fadeIn 1.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.login-header h2 {
-  font-weight: 600;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.login-header p {
-  font-size: 0.9rem;
-  color: #ccc;
+/* Títulos */
+h2 {
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 700;
 }
 
-.form-group {
-  margin-bottom: 15px;
+p {
+  margin-bottom: 24px;
+  font-size: 14px;
 }
 
-.form-group label {
-  display: block;
-  font-size: 0.85rem;
-  margin-bottom: 5px;
+/* Grupo de inputs */
+.input-group {
+  position: relative;
+  margin-bottom: 18px;
 }
 
-.form-group input {
+.input-group .icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+}
+
+.input-group input {
   width: 100%;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.1);
-  color: white;
+  padding: 12px 40px 12px 36px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
   outline: none;
+  transition: all 0.3s ease;
 }
 
-.form-group input::placeholder {
-  color: #aaa;
+.input-group input:focus {
+  border-color: #60a5fa;
 }
 
-.form-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-  font-size: 0.8rem;
+.input-group input:valid {
+  border-color: #10b981;
 }
 
-.form-footer a {
-  color: #bca7ff;
-  text-decoration: none;
+.input-group input:invalid:focus {
+  border-color: #ef4444;
 }
 
-.btn {
-  margin-top: 20px;
-  background: linear-gradient(90deg, #b04bff, #5c7dff);
-  padding: 12px;
-  width: 100%;
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-weight: bold;
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
   cursor: pointer;
-  transition: 0.3s;
+}
+
+/* Botão */
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(to right, #a855f7, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
 
 .btn:hover {
-  opacity: 0.9;
+  background: linear-gradient(to right, #9333ea, #2563eb);
 }
 
-.divider {
-  text-align: center;
-  margin: 20px 0;
-  position: relative;
-  color: #aaa;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 40%;
-  height: 1px;
-  background: #555;
-}
-
-.divider::before {
-  left: 0;
-}
-
-.divider::after {
-  right: 0;
-}
-
-.social-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: rgba(255,255,255,0.1);
-  border: none;
-  border-radius: 10px;
-  color: white;
-  padding: 10px;
-  width: 100%;
+.forgot {
+  display: block;
+  text-align: right;
+  font-size: 12px;
   margin-bottom: 10px;
-  cursor: pointer;
-}
-
-.signup {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 0.85rem;
-}
-
-.signup a {
-  color: #c397ff;
-  text-decoration: none;
-}
-
-footer {
-  position: absolute;
-  bottom: 10px;
-  text-align: center;
-  width: 100%;
-  font-size: 0.75rem;
-  color: #888;
+  color: #dbeafe;
 }
